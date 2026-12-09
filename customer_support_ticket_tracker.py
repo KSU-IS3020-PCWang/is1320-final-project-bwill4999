@@ -1,6 +1,8 @@
+# Stores all customer support tickets while the program is running.
 tickets = []
 next_ticket_id = 1
 def show_menu():
+    """Display the main menu options for the ticket management system."""
     print("\nCustomer Support Ticket Management System")
     print("1. Create Ticket")
     print("2. View All Tickets")
@@ -12,13 +14,14 @@ def show_menu():
     print("8. Exit")
 
 def create_ticket():
+    """Create a new customer support ticket and add it to the tickets list."""
     global next_ticket_id
 
     customer_name = input("Enter Customer Name: ")
     category = input("Enter issue category: ")
     description = input("Enter issue description: ")
     priority = input("Enter priority (Low/Medium/High): ")
-
+    # Create a dictionary to store all information for one support ticket.
     ticket = {
         "ticket_id": next_ticket_id,
         "customer_name": customer_name,
@@ -34,6 +37,7 @@ def create_ticket():
     next_ticket_id += 1
 
 def view_all_tickets():
+    """Display all customer support tickets currently stored."""
     if len(tickets) == 0:
         print("\nNo tickets found.")
     else:
@@ -41,6 +45,7 @@ def view_all_tickets():
         for ticket in tickets:
             print(ticket)
 def search_ticket():
+    """Search for a ticket by its ticket ID."""
     try:
         search_id = int(input("Enter ticket ID to search:"))
     except ValueError:
@@ -54,6 +59,7 @@ def search_ticket():
 print("Ticket not found.")
 
 def update_ticket_status():
+    """Update the status of an existing ticket."""
     try:
         ticket_id = int(input("Enter ticket ID to update:"))
     except ValueError:
@@ -69,12 +75,15 @@ def update_ticket_status():
     print("Ticket not found.")
 
 def count_open_tickets():
+    """Count and display the number tickets in an Open status."""
+
     count =    0
     for ticket in tickets:
         if ticket["status"] == "Open":
             count += 1
     print(f"\nOpen tickets: {count}")
 def view_high_priority_tickets():
+    """Display all tickets marked as High priority ."""
     found = False
     for ticket in tickets:
         if ticket["priority"] == "High":
@@ -83,6 +92,7 @@ def view_high_priority_tickets():
     if not found:
         print("No high priority tickets found.")
 def filter_tickets_by_category():
+    """Display tickets that match a category entered by the user."""
     category = input("Enter category to filter by:")
     found = False
     for ticket in tickets:
@@ -92,11 +102,13 @@ def filter_tickets_by_category():
     if not found:
         print("No tickets found in that catergory.")
 def main():
-
+    """Run the main program loop and process the user's menu choices."""
+    # Keep displaying the menu until the user chooses Exit.
     while True:
         show_menu()
         choice = input("Enter your choice: ")
 
+    # Use the user's menu choice to call the correct function.
         if choice == "1":
             create_ticket()
         elif choice == "2":

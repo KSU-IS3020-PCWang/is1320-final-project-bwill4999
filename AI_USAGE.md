@@ -2,24 +2,25 @@
 
 ## Original Development
 
-Explain how you developed the original version and describe any AI assistance used before the first required commit. AI use during this stage should be minimal.
+My original version included the basic menu structure and functions for creating, viewing
+, searching and managaging tickets. I did step by step with each and tested each menu option in Pycharm.
 
 ## AI Tools Used
 
-List each AI tool used while improving the application.
+ChatGPT
 
 ## Improvements Requested
 
-Describe the important prompts or requests you gave the AI. Do not paste a complete chat transcript.
+AI was use to help with testing , fixing identation and syntax error when I was not able 
+to correct . I also used it to guide with docstring and created a checklist for project.
 
 ## Changes Accepted
 
-For each major accepted change, explain what changed, why you accepted it, and how you verified that you understood it.
+I accepted changes that I understood . Updating ticket status and Ticket ID is where I struggled the most. 
 
 ## Changes Rejected or Revised
 
-Describe any AI suggestion you rejected or modified and explain why.
-
 ## What I Learned
 
-Explain what you learned by reviewing and applying the AI-assisted improvements.
+What I learned and will stick with me is how important indentation is in Python and how one mispelled line can cause an error. 
+Also I need to slow down. I learned more about using functions, loops and dictionaries. Testing each change helped me understand alot more. 
