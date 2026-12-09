@@ -40,8 +40,59 @@ def view_all_tickets():
         print("\nAll Tickets:")
         for ticket in tickets:
             print(ticket)
+def search_ticket():
+    try:
+        search_id = int(input("Enter ticket ID to search:"))
+    except ValueError:
+        print("Please enter a valid ticket ID.")
+        return
+    for ticket in tickets:
+        if ticket["ticket_id"] == search_id:
+            print("\nTicket found:")
+            print(ticket)
+            return\
+print("Ticket not found.")
 
+def update_ticket_status():
+    try:
+        ticket_id = int(input("Enter ticket ID to update:"))
+    except ValueError:
+        print("Please enter a valid ticket number.")
+        return
+    for ticket in tickets:
+        if ticket["ticket_id"] == ticket_id:
+            new_status = input("Enter new status (Open/Closed: ")
+            ticket["status"] = new_status
+            print("\nTicket status updated successfully!")
+            print(ticket)
+            return
+    print("Ticket not found.")
+
+def count_open_tickets():
+    count =    0
+    for ticket in tickets:
+        if ticket["status"] == "Open":
+            count += 1
+    print(f"\nOpen tickets: {count}")
+def view_high_priority_tickets():
+    found = False
+    for ticket in tickets:
+        if ticket["priority"] == "High":
+            print(ticket)
+            found = True
+    if not found:
+        print("No high priority tickets found.")
+def filter_tickets_by_category():
+    category = input("Enter category to filter by:")
+    found = False
+    for ticket in tickets:
+        if ticket["category"].lower() == category.lower():
+            print(ticket)
+            found = True
+    if not found:
+        print("No tickets found in that catergory.")
 def main():
+
     while True:
         show_menu()
         choice = input("Enter your choice: ")
@@ -51,20 +102,19 @@ def main():
         elif choice == "2":
             view_all_tickets()
         elif choice == "3":
-            print("Search Ticket selected.")
+            search_ticket()
         elif choice == "4":
-            print("Update Ticket Status selected.")
+            update_ticket_status()
         elif choice == "5":
-            print("Count Open Tickets selected.")
+            count_open_tickets()
         elif choice == "6":
-            print("View High Priority Tickets selected.")
+            view_high_priority_tickets()
         elif choice == "7":
-            print("Filter Tickets by Category selected.")
+            filter_tickets_by_category()
         elif choice == "8":
             print("Goodbye.")
             break
         else:
             print("Invalid Choice. Please try again.")
 main()
-
 
